@@ -1,0 +1,12 @@
+services:
+  twitchmoments:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      TM_STORAGE_DIR: /data
+      TM_MAX_UPLOAD_MB: 2048
+    volumes:
+      - ./storage:/data
